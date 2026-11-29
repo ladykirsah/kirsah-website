@@ -243,7 +243,7 @@ L checked on her phone: "it's totally the same". Fitting the layout is not enoug
   under the same site name. The page mirrors it: Professional Summary, Core Competencies & Technical Skills (two chip
   cards, the old `.skills` style), Professional Experience (GoGoCash · Forward Deployed Engineer; AirPlus Auto · Solo
   Entrepreneur; Den Air Service · AI Solutions Lead since Jun 2026 and General Manager & B2B Sales 2021 – Jan 2026),
-  Certifications & Awards, Education. Bold lead-ins and numbers follow her PDF. ฿13M stays out of the page text.
+  Certifications & Awards, Education. Bold lead-ins and numbers follow her PDF. She confirmed every fact on it (29 Nov), so ฿13M GMV is on the page too.
 - TeamPit and the AirPlus web store now sit inside the Den Air entry, as in her PDF. Their quick looks stay: the
   names in the two bullets are small inline `.peek` buttons, so Next still goes through all five.
 - LinkedIn (https://www.linkedin.com/in/kirsah-tiathawornchai/): resume contact pills, the home page Let's talk

@@ -58,8 +58,10 @@ test.describe('resume page', () => {
     expect(pdf).toContain('https://www.linkedin.com/in/kirsah-tiathawornchai/');
   });
 
-  test('page text > never shows the ฿13M sales number (no source for it)', async ({ request }) => {
-    expect(await (await request.get('/resume/')).text()).not.toContain('13M');
+  // She confirmed every fact on her newest resume (29 Nov 2026), so the GMV line matches her PDF.
+  test('GoGoCash > the line under the name matches her resume, ฿13M GMV included', async ({ page }) => {
+    await page.goto('/resume/');
+    await expect(page.locator('.entry').first().locator('.tagline')).toHaveText('Cashback App (TED Fund · 1,035 Users, ฿13M GMV)');
   });
 
   test('old PDF address > still works: it forwards to the new PDF', async () => {

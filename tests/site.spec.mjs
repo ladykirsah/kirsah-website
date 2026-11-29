@@ -161,10 +161,10 @@ test.describe('home page', () => {
     expect(await li.getAttribute('rel')).toContain('noopener');
   });
 
-  test('numbers > match her new resume: 170+ code changes and 4,100+ tests, never 180+, 4,267 or ฿13M', async ({ request }) => {
+  test('numbers > match her new resume: 170+ code changes and 4,100+ tests, never the old 180+ or 4,267', async ({ request }) => {
     for (const path of ['/', '/resume/', '/llms.txt']) {
       const text = await (await request.get(path)).text();
-      for (const old of ['180+', '4,267', '13M']) expect(text, `${path} ${old}`).not.toContain(old);
+      for (const old of ['180+', '4,267']) expect(text, `${path} ${old}`).not.toContain(old);
     }
   });
 
