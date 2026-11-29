@@ -26,5 +26,7 @@ Every picture in `public/img/`, where it came from and its licence. Add a row th
 | hero-demo.webp | GoGoCash at Demo Day (square crop for the top of the page) | Desktop/Wall/GGC.png | Kirsah | own |
 | hero-denso.webp | DENSO partner group photo (square crop for the top of the page) | Desktop/Wall/Den Air 2.png | Kirsah | own |
 | favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png | Orange K "Kirsah Tia. Call me L" (tab sizes: K edges strengthened) | L's Desktop/Kirsah.png | Kirsah | own work |
+| work-pixday.webp | PixDay artwork: logo, "pix to fix your moody days for baddy", the app on a phone (only shrunk to 1920 × 1080) | L's Desktop/Mac wallpaper.png (28 Nov 2026) | Kirsah | own work |
+| pixday-cover.png | PixDay logo on its pink stripes, the PixDay app icon, used as the folder cover (exact file) | l-life-tracker public/icons/icon-512.png | Kirsah | own work |
 
 Since 19 Nov 2026 every picture on the site is her own (no stand-ins, so no credit line is needed on the page).

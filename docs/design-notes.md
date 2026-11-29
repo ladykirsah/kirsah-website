@@ -220,3 +220,33 @@ L checked on her phone: "it's totally the same". Fitting the layout is not enoug
   even easing.
 - On touch screens the Work card stack is pinned with `pinType: "transform"`, so it scrolls with the page and Safari
   keeps drawing it under the bottom bar. Mouse screens keep the fixed pin.
+
+## Her own resume, Forward Deployed Engineer, PixDay (28 Nov 2026)
+- She redesigned her resume herself (Downloads/"L's Resume.pdf"). The download is her exact file, renamed
+  `Kirsah_Tiathawornchai_Forward_Deployed_Engineer.pdf`; the old name forwards to it (`public/_redirects`, 301).
+  Her PDF still says ฿13M GMV: her choice ("use this version"). The web page leaves ฿13M out (no source for it).
+- The resume page copies her PDF: Work Experience (GoGoCash, AirPlus Auto, Den Air), AI Solution projects (TeamPit,
+  AirPlus web store), Education, Awards and training. Her titles and dates exactly (TeamPit Jul 2026, web store
+  Jun 2026: her dates). Skills, Formula L, the AI agents box, the formulal.cc line and TOEIC left the page with her PDF.
+  Typos fixed on the page only: repair, Entrepreneurship, Neuro-Linguistic.
+- Her title everywhere is **Forward Deployed Engineer** (her pick): page titles, share tags, the AI profile,
+  llms.txt, the About folder and the share card (`og.png`, re-made from `L Life/kirsah-website/share-preview/folder-room`).
+  Numbers follow her resume: 170+ code changes, 4,100+ tests (never 180+ or 4,267).
+- PixDay (for.kirsah.com, her own life tracker app) is the 4th folder, in Built. Paper = her artwork; cover = her
+  app icon file, placed so the caption sits below the logo (background-position 50% 58%). The app is invite only,
+  so the panel says so next to the Visit button.
+- `TILTS` needs one tilt per folder; a missing one put the 9th folder at the top-left corner in Grid view.
+  The list now repeats for any folder added later.
+
+## Her newest resume and LinkedIn (29 Nov 2026)
+- She sent a newer resume (Desktop/"Kirsah Tiathawornchai - Resume.pdf", US Letter): the download is that exact file
+  under the same site name. The page mirrors it: Professional Summary, Core Competencies & Technical Skills (two chip
+  cards, the old `.skills` style), Professional Experience (GoGoCash · Forward Deployed Engineer; AirPlus Auto · Solo
+  Entrepreneur; Den Air Service · AI Solutions Lead since Jun 2026 and General Manager & B2B Sales 2021 – Jan 2026),
+  Certifications & Awards, Education. Bold lead-ins and numbers follow her PDF. ฿13M stays out of the page text.
+- TeamPit and the AirPlus web store now sit inside the Den Air entry, as in her PDF. Their quick looks stay: the
+  names in the two bullets are small inline `.peek` buttons, so Next still goes through all five.
+- LinkedIn (https://www.linkedin.com/in/kirsah-tiathawornchai/): resume contact pills, the home page Let's talk
+  section and Let's talk folder (new tab), the AI profile `sameAs` and llms.txt. Checks hold each one.
+- The home page keeps the title Forward Deployed Engineer; the resume page shows her full headline
+  "Forward Deployed Engineer | AI Project Manager & AI Business Analyst".
