@@ -8,7 +8,7 @@ test.describe('live kirsah.com', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     const res = await page.goto('/');
     expect(res?.status()).toBe(200);
-    await expect(page).toHaveTitle('Kirsah Tiathawornchai · Tech / AI Project Manager');
+    await expect(page).toHaveTitle('Kirsah Tiathawornchai · Forward Deployed Engineer');
     expect(errors).toEqual([]);
   });
 
@@ -41,6 +41,6 @@ test.describe('live kirsah.com', () => {
   test('www address > leads to the same site', async ({ request }) => {
     const res = await request.get('https://www.kirsah.com/');
     expect(res.status()).toBe(200);
-    expect(await res.text()).toContain('<title>Kirsah Tiathawornchai · Tech / AI Project Manager</title>');
+    expect(await res.text()).toContain('<title>Kirsah Tiathawornchai · Forward Deployed Engineer</title>');
   });
 });

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 // The resume page at /resume/: L's resume as a web page, plus the one-page PDF to download.
-const PDF = '/Kirsah_Tiathawornchai_AI_Project_Manager.pdf';
+const PDF = '/Kirsah_Tiathawornchai_Forward_Deployed_Engineer.pdf';
 
 test.describe('resume page', () => {
   test('on load > shows my name, title and every section, with no errors', async ({ page }) => {
@@ -10,21 +10,63 @@ test.describe('resume page', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto('/resume/');
-    await expect(page).toHaveTitle('Resume · Kirsah Tiathawornchai · AI Project Manager');
+    await expect(page).toHaveTitle('Resume · Kirsah Tiathawornchai · Forward Deployed Engineer');
     await expect(page.locator('h1')).toHaveText(/Kirsah\s+Tiathawornchai/);
-    await expect(page.locator('.role')).toHaveText('AI Project Manager | AI Automation & Business Process Analyst');
+    await expect(page.locator('.role')).toHaveText('Forward Deployed Engineer | AI Project Manager & AI Business Analyst');
     // section headings only: the quick-look panel has its own heading
-    await expect(page.locator('h2.sec-h')).toHaveText(['Work experience', 'Skills', 'Education', 'Awards and training']);
-    await expect(page.locator('.org')).toHaveText(['Den Air Service', 'Formula L', 'GoGoCash.co', 'Burapha University']);
+    await expect(page.locator('h2.sec-h')).toHaveText(['Professional Summary', 'Core Competencies & Technical Skills', 'Professional Experience', 'Certifications & Awards', 'Education']);
+    await expect(page.locator('.org')).toHaveText(['GoGoCash.co', 'AirPlus Auto', 'Den Air Service', 'Burapha University, International College']);
     await page.waitForLoadState('networkidle');
     expect(errors).toEqual([]);
   });
 
-  test('contact > shows my phone (tap to call) and both towns with the hybrid note', async ({ page }) => {
+  test('contact > shows my phone (tap to call), Bangkok and my LinkedIn, as on her resume', async ({ page }) => {
     await page.goto('/resume/');
     await expect(page.locator('#phone')).toHaveText('+66 63 926 1445');
     expect(await page.locator('#phone').getAttribute('href')).toBe('tel:+66639261445');
-    await expect(page.locator('.meta')).toContainText('Prasat, Surin 32140 and Makkasan, Ratchathewi, Bangkok 10400 · willing to work hybrid between Surin and Bangkok');
+    await expect(page.locator('.meta')).toContainText('Bangkok, Thailand');
+    const li = page.locator('.meta a', { hasText: 'LinkedIn' });
+    expect(await li.getAttribute('href')).toBe('https://www.linkedin.com/in/kirsah-tiathawornchai/');
+    expect(await li.getAttribute('target')).toBe('_blank');
+    expect(await li.getAttribute('rel')).toContain('noopener');
+  });
+
+  // Her newest resume (29 Nov 2026): her sections, titles and dates exactly as she wrote them.
+  test('experience > titles and dates follow her newest resume', async ({ page }) => {
+    await page.goto('/resume/');
+    const rows = await page.locator('.entry').evaluateAll((els) => els.map((e) => [
+      e.querySelector('.org')?.textContent.trim(), e.querySelector('.title')?.textContent.trim(), e.querySelector('.when')?.textContent.trim()]));
+    expect(rows).toEqual([
+      ['GoGoCash.co', 'Forward Deployed Engineer', 'Jun 2025 – Present'],
+      ['AirPlus Auto', 'Solo Entrepreneur', 'Jul 2024 – Present'],
+      ['Den Air Service', 'AI Solutions Lead (Jun 2026 – Present) · General Manager & B2B Sales (May 2021 – Jan 2026)', 'May 2021 – Present'],
+    ]);
+    await expect(page.locator('.summary')).toContainText('Client-facing Forward Deployed Engineer, AI Project Manager, and Business Analyst');
+    await expect(page.locator('.sk-name')).toHaveText(['AI Project Management & Business Analysis', 'Forward Deployed Engineering & AI Systems']);
+  });
+
+  test('certifications > her four rows with their dates', async ({ page }) => {
+    await page.goto('/resume/');
+    const rows = page.locator('[aria-labelledby="h-certs"] .rowi');
+    await expect(rows.locator('.title')).toHaveText(['Claude Academy (Anthropic)', 'Youth Entrepreneurship — 1st Place (฿100,000 Early-Stage Grant)',
+      'Neuro-Linguistic Programming Trainer (200 Hours)', 'TOEIC English Proficiency']);
+    await expect(rows.locator('.when')).toHaveText(['Dec 2026', 'Jun 2024', 'Nov 2025', 'May 2022']);
+  });
+
+  test('PDF > is her newest resume, with her LinkedIn link inside', async () => {
+    const pdf = readFileSync(new URL('../public' + PDF, import.meta.url)).toString('latin1');
+    expect(pdf).toContain('https://www.linkedin.com/in/kirsah-tiathawornchai/');
+  });
+
+  // She confirmed every fact on her newest resume (29 Nov 2026), so the GMV line matches her PDF.
+  test('GoGoCash > the line under the name matches her resume, ฿13M GMV included', async ({ page }) => {
+    await page.goto('/resume/');
+    await expect(page.locator('.entry').first().locator('.tagline')).toHaveText('Cashback App (TED Fund · 1,035 Users, ฿13M GMV)');
+  });
+
+  test('old PDF address > still works: it forwards to the new PDF', async () => {
+    const rules = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
+    expect(rules).toMatch(/^\/Kirsah_Tiathawornchai_AI_Project_Manager\.pdf \/Kirsah_Tiathawornchai_Forward_Deployed_Engineer\.pdf 301$/m);
   });
 
   test('real page > carries no notes left over from the drawing', async ({ request }) => {
@@ -52,19 +94,19 @@ test.describe('resume page', () => {
     }
   });
 
-  test('quick look > every work name opens a panel, and Next goes through all 7 without leaving the page', async ({ page }) => {
+  test('quick look > every work name opens a panel, and Next goes through all 5 without leaving the page', async ({ page }) => {
     await page.goto('/resume/');
     const names = page.locator('[data-peek]');
-    await expect(names).toHaveCount(7);
+    await expect(names).toHaveCount(5);
     await names.first().click();
     const panel = page.locator('#peek');
     await expect(panel).toBeVisible();
     const titles = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 5; i++) {
       titles.push((await page.locator('#peek-title').textContent()).trim());
       await page.locator('#peek-next').click();
     }
-    expect(titles).toEqual(['Den Air Service', 'Formula L', 'TeamPit', 'AirPlus web store', 'AI agents and workflow automation', 'AirPlus Auto', 'GoGoCash.co']);
+    expect(titles).toEqual(['GoGoCash.co', 'AirPlus Auto', 'Den Air Service', 'TeamPit', 'AirPlus web store']);
     expect(page.url()).toMatch(/\/resume\/$/);
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
@@ -73,13 +115,11 @@ test.describe('resume page', () => {
   test('quick look > Visit buttons open the real sites in a new tab; private work says why there is none', async ({ page }) => {
     await page.goto('/resume/');
     const expected = {
+      ggc: 'https://about.gogocash.co/th',
+      shopee: 'https://shopee.co.th/air.plus.auto',
       denair: 'https://www.facebook.com/profile.php?id=100063697504009',
-      formulal: 'https://formulal.cc/',
       teampit: null,
       airplus: 'https://airplusauto.com/',
-      agents: null,
-      shopee: 'https://shopee.co.th/air.plus.auto',
-      ggc: 'https://about.gogocash.co/th',
     };
     for (const [key, href] of Object.entries(expected)) {
       await page.locator(`[data-peek="${key}"]`).click();
@@ -97,7 +137,7 @@ test.describe('resume page', () => {
 
   test('quick look > every picture loads', async ({ page }) => {
     await page.goto('/resume/');
-    for (const key of ['denair', 'formulal', 'teampit', 'airplus', 'shopee', 'ggc']) {
+    for (const key of ['ggc', 'shopee', 'denair', 'teampit', 'airplus']) {
       await page.locator(`[data-peek="${key}"]`).click();
       await expect.poll(() => page.locator('#peek-img').evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
       await page.locator('#peek-x').click();
@@ -129,7 +169,7 @@ test.describe('resume page', () => {
 
   test('PDF > downloads as a file in every browser, instead of opening in a tab', async () => {
     const rules = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
-    expect(rules).toContain('  Content-Disposition: attachment; filename="Kirsah_Tiathawornchai_AI_Project_Manager.pdf"');
+    expect(rules).toContain('  Content-Disposition: attachment; filename="Kirsah_Tiathawornchai_Forward_Deployed_Engineer.pdf"');
   });
 
   test('PDF > is kept out of search results, because it has my phone number', async () => {

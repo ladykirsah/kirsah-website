@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 
 const SITE = 'https://kirsah.com/';
 const SHARE_IMAGE = 'https://kirsah.com/og.png';
-const SHARE_ALT = 'Kirsah Folders: Ideas that go live. Kirsah Tiathawornchai, Tech / AI Project Manager, kirsah.com, with project folders: 45.9K, TeamPit, Hi, I’m Kirsah, 9 days and 26×.';
+const SHARE_ALT = 'Kirsah Folders: Ideas that go live. Kirsah Tiathawornchai, Forward Deployed Engineer, kirsah.com, with project folders: 45.9K, TeamPit, Hi, I’m Kirsah, 9 days and 26×.';
 
 function pngSize(buffer) {
   // PNG header: 8-byte signature, then the IHDR chunk with width and height.
@@ -37,7 +37,7 @@ test.describe('search and share', () => {
     const html = await rawHome(request);
     expect(meta(html, 'property', 'og:type')).toBe('website');
     expect(meta(html, 'property', 'og:url')).toBe(SITE);
-    expect(meta(html, 'property', 'og:title')).toBe('Kirsah Tiathawornchai · Tech / AI Project Manager');
+    expect(meta(html, 'property', 'og:title')).toBe('Kirsah Tiathawornchai · Forward Deployed Engineer');
     expect(meta(html, 'property', 'og:description')).toBe(meta(html, 'name', 'description'));
     expect(meta(html, 'property', 'og:image')).toBe(SHARE_IMAGE);
     expect(meta(html, 'property', 'og:image:width')).toBe('1200');
@@ -104,8 +104,9 @@ test.describe('search and share', () => {
     const person = data.mainEntity;
     expect(person['@type']).toBe('Person');
     expect(person.name).toBe('Kirsah Tiathawornchai');
-    expect(person.jobTitle).toBe('Tech / AI Project Manager');
+    expect(person.jobTitle).toBe('Forward Deployed Engineer');
     expect(person.url).toBe(SITE);
+    expect(person.sameAs).toContain('https://www.linkedin.com/in/kirsah-tiathawornchai/');
     expect(JSON.stringify(data)).not.toMatch(/telephone|\+66|063/);
   });
 
@@ -118,7 +119,9 @@ test.describe('search and share', () => {
     expect(sitemap).toContain(`<loc>${SITE}resume/</loc>`);
     const llms = await (await request.get('/llms.txt')).text();
     expect(llms.startsWith('# Kirsah Tiathawornchai')).toBe(true);
-    expect(llms).toContain('Tech / AI Project Manager');
+    expect(llms).toContain('Forward Deployed Engineer');
+    expect(llms).toContain('https://for.kirsah.com');
+    expect(llms).toContain('https://www.linkedin.com/in/kirsah-tiathawornchai/');
     expect(llms).toContain(`(${SITE}resume/)`);
     expect(llms).not.toContain('drive.google.com');
   });
@@ -141,16 +144,16 @@ test.describe('search and share', () => {
   test('raw page without JavaScript > already shows projects and proof numbers', async ({ request }) => {
     // Text inside <script> is code, not page content: crawlers skip it.
     const html = (await rawHome(request)).replace(/<script[\s\S]*?<\/script>/g, '');
-    for (const text of ['TeamPit', 'AirPlus store', 'GoGoCash', 'Claude Code', 'Running Den Air', '45.9K', '1,035', '4,267',
+    for (const text of ['TeamPit', 'AirPlus store', 'GoGoCash', 'Claude Code', 'Running Den Air', '45.9K', '1,035', '4,100+', 'PixDay',
       'Den Air Service', 'The proof wall', 'lady.kirsah@gmail.com']) {
       expect(html, text).toContain(text);
     }
   });
 
-  test('raw page without JavaScript > already has the eight folders and every project link', async ({ request }) => {
+  test('raw page without JavaScript > already has the nine folders and every project link', async ({ request }) => {
     const html = (await rawHome(request)).replace(/<script[\s\S]*?<\/script>/g, '');
-    expect(html.match(/<button class="folder"/g)).toHaveLength(8);
-    for (const href of ['https://teampit.formulal.cc', 'https://airplusauto.com', 'https://shopee.co.th/air.plus.auto',
+    expect(html.match(/<button class="folder"/g)).toHaveLength(9);
+    for (const href of ['https://teampit.formulal.cc', 'https://airplusauto.com', 'https://for.kirsah.com', 'https://shopee.co.th/air.plus.auto',
       'https://about.gogocash.co/th', 'https://www.facebook.com/profile.php?id=100063697504009']) {
       expect(html, href).toContain(`href="${href}"`);
     }

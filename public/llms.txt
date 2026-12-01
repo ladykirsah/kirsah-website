@@ -1,41 +1,47 @@
 # Kirsah Tiathawornchai
 
-> Tech / AI Project Manager in Bangkok, Thailand. Turns business ideas into live products with AI agents. Open to AI project manager roles, Bangkok or remote.
+> Forward Deployed Engineer in Bangkok, Thailand. Turns business ideas into live products with AI agents. Open to forward deployed engineer roles, Bangkok or remote.
 
 ## Who is Kirsah Tiathawornchai?
 
-Kirsah Tiathawornchai is a Tech / AI Project Manager based in Bangkok, Thailand. She runs real businesses and builds their software with AI agents such as Claude Code and Cursor. As General Manager of Den Air Service, a DENSO Service Partner car air-conditioning shop in Surin, she leads operations, purchasing and B2B sales. As founder of Formula L, she delivered TeamPit, the shop's back office and point-of-sale system, with 4,267 automated tests and 198 merged pull requests, and the AirPlus web store (airplusauto.com), live in 9 days. She grew the AirPlus Auto shop on Shopee 26× without paid ads. At GoGoCash, a cashback app with 1,035 users, she works as admin, forward deployed engineer and UX/UI designer. She holds a bachelor's degree in International Business Management from Burapha University's International College and is open to AI project manager roles in Bangkok or remote.
+Kirsah Tiathawornchai is a client-facing Forward Deployed Engineer, AI project manager and business analyst based in Bangkok, Thailand, with 5+ years of P&L, B2B/B2C operations and end-to-end AI delivery. She turns business requirements into shipped software with AI agents such as Claude Code and Cursor. At GoGoCash, a cashback app backed by TED Fund with 1,035 users, she is the forward deployed engineer: she turns user and business cases into specs, runs live-preview UAT and has shipped 170+ code changes with AI agents. She started AirPlus Auto, a car A/C parts shop on Shopee and TikTok Shop, runs it alone, and grew it 26× in 20 months with zero paid ads. At Den Air Service, her family's authorized DENSO sales and service center in Surin, she was general manager and B2B sales lead from 2021 to January 2026 and has been AI Solutions Lead since June 2026: she delivered TeamPit, the shop's POS and back office (230+ merged pull requests, 4,100+ automated tests), and the AirPlus web store (airplusauto.com), live in 9 days. She also built PixDay (for.kirsah.com), her own health and mood tracker app, from idea to live in one day. She holds a bachelor's degree in International Business Management from Burapha University's International College.
 
 ## Proof in numbers
 
-- AirPlus web store (airplusauto.com): first version live in 9 days.
 - AirPlus Auto on Shopee: net sales grew 26×, from ฿2.6K (Jul 2024) to a ฿68K record month (Mar 2026), with no paid ads.
-- TeamPit (shop back office and point of sale): 4,267 automated tests, 198 merged pull requests.
-- GoGoCash cashback app: 1,035 users; 180+ code changes shipped with AI agents.
+- AirPlus web store (airplusauto.com): first version live in 9 days; 100+ parts online.
+- TeamPit (shop back office and point of sale): 540+ changes, 230+ merged pull requests, 4,100+ automated tests.
+- GoGoCash cashback app: 1,035 users; 170+ code changes shipped with AI agents.
+- PixDay (for.kirsah.com): idea to live app in one day.
 - Den Air TikTok: best video 45.9K views, about 70× the follower count.
-- 1st Place, Startup Competition (pitch), April 2024.
 
 ## Work
 
-- Den Air Service (DENSO Service Partner, Surin): General Manager, May 2021 to now.
-- Formula L (software, AI and automation company, formulal.cc): Founder, Sep 2026 to now.
-- AirPlus Auto (car A/C parts on Shopee and TikTok Shop): Jul 2024 to now.
-- GoGoCash (gogocash.co): Admin, Forward Deployed Engineer, UX/UI Designer, Jun 2025 to now.
+- GoGoCash (cashback app backed by TED Fund): Forward Deployed Engineer, Jun 2025 to now.
+- AirPlus Auto (car A/C parts e-commerce on Shopee and TikTok Shop): Solo entrepreneur, Jul 2024 to now.
+- Den Air Service (authorized DENSO sales and service center, Surin): AI Solutions Lead, Jun 2026 to now; General manager and B2B sales, May 2021 to Jan 2026.
 
-## Skills
+## AI projects
 
-AI agents, workflow automation, prompt engineering, tool calling (MCP), business analysis, process mapping, project and stakeholder management, UX/UI (Figma), e-commerce, data dashboards (Google Sheets, PostHog).
+- TeamPit (Den Air's POS and back office): live Nov 2026.
+- AirPlus web store (airplusauto.com): Jun 2026.
+- PixDay (for.kirsah.com): her own health and mood tracker app, Nov 2026. Invite only, so its data stays private.
 
-## Education
+## Certifications, awards and education
 
-Bachelor's degree, International Business Management, International College of Burapha University (2016 to 2020).
+- Claude Academy (Anthropic): Claude Code in Action, MCP: Advanced Topics, Building with the Claude API.
+- Youth Entrepreneurship, 1st place: ฿100,000 early-stage grant, Burapha University (Jun 2024).
+- Neuro-Linguistic Programming Trainer, 200 hours, Life Lab Academy and IFNLP (Nov 2025).
+- TOEIC English proficiency: 735 (May 2022).
+- Bachelor's degree, International Business Management, International College of Burapha University (Aug 2016 to Apr 2020), GPA 3.62.
 
 ## Links
 
 - [Portfolio](https://kirsah.com/)
+- [LinkedIn](https://www.linkedin.com/in/kirsah-tiathawornchai/)
 - [Resume](https://kirsah.com/resume/): the full resume as a web page, with a one-page PDF to download
-- [Formula L](https://formulal.cc/)
 - [AirPlus web store](https://airplusauto.com/)
+- [PixDay](https://for.kirsah.com)
 - [GoGoCash](https://about.gogocash.co/th)
 
 ## Contact

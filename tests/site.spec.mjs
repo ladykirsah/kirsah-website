@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 // then the proof wall, the tools row and "Let's talk". (25 Nov, her call: no search box, no work list, no top-right
 // Resume button; the big button under the headline is "My resume".)
 
-const TITLE = 'Kirsah Tiathawornchai · Tech / AI Project Manager';
+const TITLE = 'Kirsah Tiathawornchai · Forward Deployed Engineer';
 const BG = 'rgb(238, 236, 232)';
 const SIZES = [
   { width: 1440, height: 900 },
@@ -19,11 +19,12 @@ const FOLDERS = [
   { name: 'About me', title: 'Kirsah Tiathawornchai', href: '/resume/' },
   { name: 'TeamPit', title: 'TeamPit', href: 'https://teampit.formulal.cc' },
   { name: 'AirPlus store', title: 'AirPlus store', href: 'https://airplusauto.com' },
+  { name: 'PixDay', title: 'PixDay', href: 'https://for.kirsah.com' },
   { name: 'AirPlus Auto', title: '26× on Shopee', href: 'https://shopee.co.th/air.plus.auto' },
   { name: 'GoGoCash', title: 'GoGoCash', href: 'https://about.gogocash.co/th' },
   { name: 'Den Air TikTok', title: '45.9K views', href: null },
   { name: 'Den Air Service', title: 'Den Air Service', href: 'https://www.facebook.com/profile.php?id=100063697504009' },
-  { name: 'Let’s talk', title: 'Let’s talk', href: null },
+  { name: 'Let’s talk', title: 'Let’s talk', href: 'https://www.linkedin.com/in/kirsah-tiathawornchai/' },
 ];
 
 function collectErrors(page) {
@@ -116,14 +117,55 @@ test.describe('home page', () => {
     await expect(footer).toContainText('Photos: my own');
   });
 
-  test('folders > eight folders in order, each with my own picture except Let’s talk', async ({ page }) => {
+  test('folders > nine folders in order, each with my own picture except Let’s talk', async ({ page }) => {
     await page.goto('/');
     const folders = page.locator('.folder');
-    await expect(folders).toHaveCount(8);
+    await expect(folders).toHaveCount(9);
     expect(await folders.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))).toEqual(FOLDERS.map((f) => `Open ${f.name}`));
     const srcs = await folders.locator('img').evaluateAll((els) => els.map((i) => i.getAttribute('src')));
-    expect(srcs).toHaveLength(7);
+    expect(srcs).toHaveLength(8);
     for (const src of srcs) expect(src).toMatch(/^\/img\/(work|hero)-[a-z]+\.webp$/);
+  });
+
+  // PixDay, her own app at for.kirsah.com (added 28 Nov 2026): her own art, only shrunk.
+  test('PixDay folder > shows her own PixDay art on the cover and the picture, and opens to for.kirsah.com', async ({ page, request }) => {
+    await page.goto('/');
+    const pixday = page.locator('.folder[aria-label="Open PixDay"]');
+    expect(await pixday.getAttribute('data-group')).toBe('build');
+    expect(await pixday.locator('.paper img').getAttribute('src')).toBe('/img/work-pixday.webp');
+    const cover = await pixday.locator('.pixday-art').evaluate((el) => getComputedStyle(el).backgroundImage);
+    expect(cover).toContain('/img/pixday-cover.png');
+    for (const src of ['/img/work-pixday.webp', '/img/pixday-cover.png']) {
+      const res = await request.get(src);
+      expect(res.ok(), src).toBe(true);
+      expect(res.headers()['content-type'], src).toMatch(/^image\//);
+    }
+    await expect(page.locator('.chip[data-group="build"] span')).toHaveText('4');
+  });
+
+  test('title > every page says Forward Deployed Engineer; the home page never shows the old Tech / AI Project Manager title', async ({ request }) => {
+    for (const path of ['/', '/resume/', '/llms.txt']) {
+      const text = await (await request.get(path)).text();
+      expect(text, path).toContain('Forward Deployed Engineer');
+      expect(text, path).not.toContain('Tech / AI Project Manager');
+    }
+    expect(await (await request.get('/')).text()).not.toMatch(/project manager/i);
+  });
+
+  test("linkedin > Let's talk links to my LinkedIn, in a new tab", async ({ page }) => {
+    await page.goto('/');
+    const li = page.locator('#contact a', { hasText: 'LinkedIn' });
+    await expect(li).toHaveCount(1);
+    expect(await li.getAttribute('href')).toBe('https://www.linkedin.com/in/kirsah-tiathawornchai/');
+    expect(await li.getAttribute('target')).toBe('_blank');
+    expect(await li.getAttribute('rel')).toContain('noopener');
+  });
+
+  test('numbers > match her new resume: 170+ code changes and 4,100+ tests, never the old 180+ or 4,267', async ({ request }) => {
+    for (const path of ['/', '/resume/', '/llms.txt']) {
+      const text = await (await request.get(path)).text();
+      for (const old of ['180+', '4,267']) expect(text, `${path} ${old}`).not.toContain(old);
+    }
   });
 
   test('photos > show their real colours, no fade filter', async ({ page }) => {
@@ -150,7 +192,7 @@ test.describe('home page', () => {
     await context.close();
   });
 
-  test('folder panel > Next goes through all eight with the right buttons, then back to the start', async ({ page }) => {
+  test('folder panel > Next goes through all nine with the right buttons, then back to the start', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(1200);
     await page.locator('.folder').first().focus();
@@ -171,7 +213,7 @@ test.describe('home page', () => {
     }
     await expect(page.locator('#panel h2')).toHaveText(FOLDERS[0].title);
     await page.locator('#prev').click();
-    await expect(page.locator('#panel h2')).toHaveText(FOLDERS[7].title);
+    await expect(page.locator('#panel h2')).toHaveText(FOLDERS[FOLDERS.length - 1].title);
   });
 
   test('top of page > no search box and no Resume button in the top corner (her call, 25 Nov)', async ({ page }) => {
@@ -193,7 +235,7 @@ test.describe('home page', () => {
     const run = page.locator('.chip', { hasText: 'Run' });
     await run.click();
     await page.waitForTimeout(900);
-    expect(await page.locator('.folder').evaluateAll((els) => els.map((e) => e.classList.contains('dim')))).toEqual([true, true, true, true, true, true, false, true]);
+    expect(await page.locator('.folder').evaluateAll((els) => els.map((e) => e.classList.contains('dim')))).toEqual([true, true, true, true, true, true, true, false, true]);
     await expect(run).toHaveAttribute('aria-pressed', 'true');
     await run.click();
     await page.waitForTimeout(900);
@@ -353,7 +395,7 @@ test.describe('home page', () => {
   test('proof wall > six number cards; the two unconfirmed numbers are labelled Engineering', async ({ page }) => {
     await page.goto('/');
     const cards = page.locator('#numbers .num');
-    await expect(cards.locator('b')).toHaveText(['5 yrs', '4,267', '1,035', '26×', '45.9K', '180+']);
+    await expect(cards.locator('b')).toHaveText(['5 yrs', '4,100+', '1,035', '26×', '45.9K', '170+']);
     await expect(cards.locator('.from')).toHaveText(['Den Air', 'Engineering', 'GoGoCash', 'AirPlus Auto', 'Den Air TikTok', 'Engineering']);
   });
 
@@ -415,7 +457,7 @@ test.describe('home page', () => {
     const page = await context.newPage();
     await page.goto('/');
     const boxes = await page.locator('.folder').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
-    expect(boxes).toHaveLength(8);
+    expect(boxes).toHaveLength(9);
     for (let i = 0; i < boxes.length; i++) {
       expect(boxes[i].width).toBeGreaterThan(100);
       for (let j = i + 1; j < boxes.length; j++) expect(overlap(boxes[i], boxes[j]), `${i} and ${j}`).toBe(false);
