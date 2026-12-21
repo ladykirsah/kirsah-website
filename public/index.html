@@ -203,6 +203,9 @@ h1{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(44px,mi
   background:radial-gradient(circle,#3a3a38 0 .18em,transparent .2em),repeating-radial-gradient(circle,rgba(0,0,0,.0) 0 .75em,rgba(0,0,0,.18) .75em .8em);
   box-shadow:inset 0 0 0 .08em rgba(0,0,0,.2)}
 .pixday-art{position:absolute;inset:0;background:url(/img/pixday-cover.png) 50% 58%/cover no-repeat}
+.honeycomb{position:absolute;right:-.6em;top:-.4em;width:9em;height:8em;opacity:.55;
+  background:url(/img/honeycomb.svg) 0 0/1.4em 2.425em;
+  -webkit-mask-image:radial-gradient(circle at 75% 30%, #000 0 30%, transparent 70%);mask-image:radial-gradient(circle at 75% 30%, #000 0 30%, transparent 70%)}
 .halfmoon{position:absolute;width:3.2em;height:3.2em;border-radius:50%;background:#efe6d2}
 
 /* detail panel (filled from the folder's details below when a folder opens) */
@@ -327,6 +330,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
       <span class="paper"><img src="/img/work-pixday.webp" alt="" width="1920" height="1080" decoding="async"></span>
       <span class="front"><span class="pixday-art"></span><span class="cs" style="left:1em;bottom:1em;color:#145da0">Health + mood tracker<br>Idea to live in 1 day</span></span>
     </button>
+    <button class="folder" type="button" aria-label="Open BeeReady" data-group="build" style="--c:#fdeaa8;--c2:#f2cf5b">
+      <svg class="fback" viewBox="0 0 300 215" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46Q0 26 20 26H38Q52 26 58 14L62 8Q67 0 80 0H128Q141 0 147 10L153 20Q157 26 170 26H280Q300 26 300 46V195Q300 215 280 215H20Q0 215 0 195Z"/></svg>
+      <span class="paper"><img src="/img/work-beeready.webp" alt="" width="1920" height="1080" decoding="async"></span>
+      <span class="front"><span class="honeycomb"></span><span class="cv" style="left:.6em;top:.55em;font-size:3.3em;color:#3b2417">Bee<br>Ready</span><span class="cs" style="left:1em;bottom:1em;color:#3b2417">Thai teacher exam practice<br>Formula L product</span></span>
+    </button>
     <button class="folder" type="button" aria-label="Open AirPlus Auto" data-group="grow" style="--c:#f2e03a;--c2:#d3bf17">
       <svg class="fback" viewBox="0 0 300 215" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46Q0 26 20 26H38Q52 26 58 14L62 8Q67 0 80 0H128Q141 0 147 10L153 20Q157 26 170 26H280Q300 26 300 46V195Q300 215 280 215H20Q0 215 0 195Z"/></svg>
       <span class="paper"><img src="/img/work-shopee.webp" alt="" width="1920" height="1080" decoding="async"></span>
@@ -359,7 +367,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     <p class="sub">Real projects, live today. Each one planned, built and run by Kirsah, Forward Deployed Engineer.</p>
     <a class="pill dark start" id="start" href="/resume/" data-resume>My resume&nbsp; →</a>
     <div class="chips" id="chips" role="group" aria-label="Show folders">
-      <button class="chip" type="button" aria-pressed="false" data-group="build">Built<span>4</span></button>
+      <button class="chip" type="button" aria-pressed="false" data-group="build">Built<span>5</span></button>
       <button class="chip" type="button" aria-pressed="false" data-group="grow">Grown<span>2</span></button>
       <button class="chip" type="button" aria-pressed="false" data-group="run">Run<span>1</span></button>
       <button class="chip" type="button" aria-pressed="false" data-group="me">About<span>2</span></button>
@@ -393,6 +401,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
       <div class="stats"><div><b>1 day</b><span>Idea to live app</span></div><div><b>19</b><span>Updates shipped since</span></div><div><b>iPhone</b><span>Home-screen app</span></div></div>
       <p class="desc">My own daily tracker: water, calories, meals, weight, sleep and a colour for each day’s mood. Invite only, so my health data stays private.</p>
       <div class="actions"><a class="pill dark" href="https://for.kirsah.com" target="_blank" rel="noopener">Visit for.kirsah.com ↗</a></div>
+    </div>
+    <div class="detail">
+      <div class="k">Build · Formula L product</div><h2>BeeReady</h2><p class="role">Thai teacher exam practice, built with AI agents</p>
+      <div class="stats"><div><b>฿129</b><span>A month (฿49 at launch)</span></div><div><b>฿588</b><span>A year</span></div><div><b>ก ข ค</b><span>All 3 exam parts</span></div></div>
+      <p class="desc">A practice site for the Thai assistant-teacher exam (สอบครูผู้ช่วย). Short lessons, practice tests and answers with reasons. The first full test is free.</p>
+      <div class="actions"><a class="pill dark" href="https://beeready.ing" target="_blank" rel="noopener">Visit beeready.ing ↗</a></div>
     </div>
     <div class="detail">
       <div class="k">Grow · Shopee shop</div><h2>26× on Shopee</h2><p class="role">AirPlus Auto, grown with no paid ads</p>
@@ -480,8 +494,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
   const $ = (s) => document.querySelector(s);
   const stage = $('.stage'), ring = $('#ring'), panel = $('#panel'), follow = $('#follow'), chipsEl = $('#chips');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // one tilt per folder, in folder order (PixDay, the 4th, added 28 Nov 2026); a folder added later reuses the list
-  const TILTS = [-14, 9, -6, 10, 12, -10, 7, -12, 5];
+  // one tilt per folder, in folder order (PixDay 4th, 28 Nov 2026; BeeReady 5th, 21 Dec 2026); a folder added later reuses the list
+  const TILTS = [-14, 9, -6, 10, -8, 12, -10, 7, -12, 5];
   const details = [...document.querySelectorAll('#details .detail')];
   const state = { theta: -Math.PI / 2 + .25, vel: 0, base: reduce ? 0 : 0.00006, open: -1, hover: -1, filter: '', view: 'ring' };
   let down = null, moved = false, lastX = 0, lastT = 0;

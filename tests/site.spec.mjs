@@ -20,6 +20,7 @@ const FOLDERS = [
   { name: 'TeamPit', title: 'TeamPit', href: 'https://teampit.formulal.cc' },
   { name: 'AirPlus store', title: 'AirPlus store', href: 'https://airplusauto.com' },
   { name: 'PixDay', title: 'PixDay', href: 'https://for.kirsah.com' },
+  { name: 'BeeReady', title: 'BeeReady', href: 'https://beeready.ing' },
   { name: 'AirPlus Auto', title: '26× on Shopee', href: 'https://shopee.co.th/air.plus.auto' },
   { name: 'GoGoCash', title: 'GoGoCash', href: 'https://about.gogocash.co/th' },
   { name: 'Den Air TikTok', title: '45.9K views', href: null },
@@ -117,13 +118,13 @@ test.describe('home page', () => {
     await expect(footer).toContainText('Photos: my own');
   });
 
-  test('folders > nine folders in order, each with my own picture except Let’s talk', async ({ page }) => {
+  test('folders > ten folders in order, each with my own picture except Let’s talk', async ({ page }) => {
     await page.goto('/');
     const folders = page.locator('.folder');
-    await expect(folders).toHaveCount(9);
+    await expect(folders).toHaveCount(10);
     expect(await folders.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))).toEqual(FOLDERS.map((f) => `Open ${f.name}`));
     const srcs = await folders.locator('img').evaluateAll((els) => els.map((i) => i.getAttribute('src')));
-    expect(srcs).toHaveLength(8);
+    expect(srcs).toHaveLength(9);
     for (const src of srcs) expect(src).toMatch(/^\/img\/(work|hero)-[a-z]+\.webp$/);
   });
 
@@ -140,7 +141,26 @@ test.describe('home page', () => {
       expect(res.ok(), src).toBe(true);
       expect(res.headers()['content-type'], src).toMatch(/^image\//);
     }
-    await expect(page.locator('.chip[data-group="build"] span')).toHaveText('4');
+    await expect(page.locator('.chip[data-group="build"] span')).toHaveText('5');
+  });
+
+  // BeeReady, Formula L's Thai teacher-exam practice site (added 21 Dec 2026): her banner and the real BeeReady logo.
+  test('BeeReady folder > shows big BeeReady type (no logo) and her banner, real prices, and opens to beeready.ing', async ({ page, request }) => {
+    await page.goto('/');
+    const bee = page.locator('.folder[aria-label="Open BeeReady"]');
+    expect(await bee.getAttribute('data-group')).toBe('build');
+    expect(await bee.locator('.paper img').getAttribute('src')).toBe('/img/work-beeready.webp');
+    // her call (21 Dec): no logo on the cover, big type like the other folders, honey yellow kept
+    await expect(bee.locator('.front .cv')).toHaveText('BeeReady');
+    expect(await bee.locator('.front').innerHTML()).not.toContain('beeready-logo');
+    for (const src of ['/img/work-beeready.webp']) {
+      const res = await request.get(src);
+      expect(res.ok(), src).toBe(true);
+      expect(res.headers()['content-type'], src).toMatch(/^image\//);
+    }
+    const detail = page.locator('#details .detail', { has: page.locator('h2', { hasText: 'BeeReady' }) });
+    const text = await detail.textContent();
+    for (const price of ['฿129', '฿49', '฿588']) expect(text).toContain(price);
   });
 
   test('title > every page says Forward Deployed Engineer; the home page never shows the old Tech / AI Project Manager title', async ({ request }) => {
@@ -192,7 +212,7 @@ test.describe('home page', () => {
     await context.close();
   });
 
-  test('folder panel > Next goes through all nine with the right buttons, then back to the start', async ({ page }) => {
+  test('folder panel > Next goes through all ten with the right buttons, then back to the start', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(1200);
     await page.locator('.folder').first().focus();
@@ -235,7 +255,7 @@ test.describe('home page', () => {
     const run = page.locator('.chip', { hasText: 'Run' });
     await run.click();
     await page.waitForTimeout(900);
-    expect(await page.locator('.folder').evaluateAll((els) => els.map((e) => e.classList.contains('dim')))).toEqual([true, true, true, true, true, true, true, false, true]);
+    expect(await page.locator('.folder').evaluateAll((els) => els.map((e) => e.classList.contains('dim')))).toEqual([true, true, true, true, true, true, true, true, false, true]);
     await expect(run).toHaveAttribute('aria-pressed', 'true');
     await run.click();
     await page.waitForTimeout(900);
@@ -457,7 +477,7 @@ test.describe('home page', () => {
     const page = await context.newPage();
     await page.goto('/');
     const boxes = await page.locator('.folder').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
-    expect(boxes).toHaveLength(9);
+    expect(boxes).toHaveLength(10);
     for (let i = 0; i < boxes.length; i++) {
       expect(boxes[i].width).toBeGreaterThan(100);
       for (let j = i + 1; j < boxes.length; j++) expect(overlap(boxes[i], boxes[j]), `${i} and ${j}`).toBe(false);
