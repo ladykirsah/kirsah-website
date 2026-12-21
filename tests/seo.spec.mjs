@@ -144,16 +144,16 @@ test.describe('search and share', () => {
   test('raw page without JavaScript > already shows projects and proof numbers', async ({ request }) => {
     // Text inside <script> is code, not page content: crawlers skip it.
     const html = (await rawHome(request)).replace(/<script[\s\S]*?<\/script>/g, '');
-    for (const text of ['TeamPit', 'AirPlus store', 'GoGoCash', 'Claude Code', 'Running Den Air', '45.9K', '1,035', '4,100+', 'PixDay',
+    for (const text of ['TeamPit', 'AirPlus store', 'GoGoCash', 'Claude Code', 'Running Den Air', '45.9K', '1,035', '4,100+', 'PixDay', 'BeeReady',
       'Den Air Service', 'The proof wall', 'lady.kirsah@gmail.com']) {
       expect(html, text).toContain(text);
     }
   });
 
-  test('raw page without JavaScript > already has the nine folders and every project link', async ({ request }) => {
+  test('raw page without JavaScript > already has the ten folders and every project link', async ({ request }) => {
     const html = (await rawHome(request)).replace(/<script[\s\S]*?<\/script>/g, '');
-    expect(html.match(/<button class="folder"/g)).toHaveLength(9);
-    for (const href of ['https://teampit.formulal.cc', 'https://airplusauto.com', 'https://for.kirsah.com', 'https://shopee.co.th/air.plus.auto',
+    expect(html.match(/<button class="folder"/g)).toHaveLength(10);
+    for (const href of ['https://teampit.formulal.cc', 'https://airplusauto.com', 'https://for.kirsah.com', 'https://beeready.ing', 'https://shopee.co.th/air.plus.auto',
       'https://about.gogocash.co/th', 'https://www.facebook.com/profile.php?id=100063697504009']) {
       expect(html, href).toContain(`href="${href}"`);
     }

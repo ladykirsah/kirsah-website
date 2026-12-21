@@ -250,3 +250,12 @@ L checked on her phone: "it's totally the same". Fitting the layout is not enoug
   section and Let's talk folder (new tab), the AI profile `sameAs` and llms.txt. Checks hold each one.
 - The home page keeps the title Forward Deployed Engineer; the resume page shows her full headline
   "Forward Deployed Engineer | AI Project Manager & AI Business Analyst".
+
+## BeeReady folder (21 Dec 2026)
+- 5th folder, "Built" group: BeeReady (https://beeready.ing), Formula L's Thai assistant-teacher exam practice site.
+  Paper picture = her own BeeReady banner (work-beeready.webp). Prices on the panel come from the BeeReady repo
+  (`packages/shared/src/billing.ts`): month ฿129 (฿49 at launch), year ฿588. Never invent prices.
+- Her call: a folder cover shows NO logo. Covers are big type + a small caption + at most one quiet pattern
+  (BeeReady: "Bee / Ready" in dark brown on honey yellow, soft honeycomb top-right). PixDay's art cover is the only exception she kept.
+- Patterns go in /img files, never `data:image` in the page (a check forbids it).
+- Adding a folder: add a tilt to `TILTS`, raise the chip count, and update every folder count in tests/site.spec.mjs and tests/seo.spec.mjs.
