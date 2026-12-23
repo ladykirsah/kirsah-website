@@ -160,7 +160,9 @@ test.describe('home page', () => {
     }
     const detail = page.locator('#details .detail', { has: page.locator('h2', { hasText: 'BeeReady' }) });
     const text = await detail.textContent();
-    for (const price of ['฿129', '฿49', '฿588']) expect(text).toContain(price);
+    // prices from BeeReady's live /api/billing/status (23 Dec 2026): month ฿45, year ฿245, cut from ฿540
+    for (const price of ['฿45', '฿245', '฿540']) expect(text).toContain(price);
+    for (const old of ['฿129', '฿49 ', '฿588']) expect(text).not.toContain(old);
   });
 
   test('title > every page says Forward Deployed Engineer; the home page never shows the old Tech / AI Project Manager title', async ({ request }) => {
