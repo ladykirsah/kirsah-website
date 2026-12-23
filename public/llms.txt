@@ -26,7 +26,7 @@ Kirsah Tiathawornchai is a client-facing Forward Deployed Engineer, AI project m
 - TeamPit (Den Air's POS and back office): live Nov 2026.
 - AirPlus web store (airplusauto.com): Jun 2026.
 - PixDay (for.kirsah.com): her own health and mood tracker app, Nov 2026. Invite only, so its data stays private.
-- BeeReady (beeready.ing): Formula L's practice site for the Thai assistant-teacher exam (สอบครูผู้ช่วย): lessons, practice tests and answers with reasons for exam parts ก, ข and ค. Month pass ฿129 (฿49 at launch), year pass ฿588.
+- BeeReady (beeready.ing): Formula L's practice site for the Thai assistant-teacher exam (สอบครูผู้ช่วย): lessons, practice tests and answers with reasons for exam parts ก, ข and ค. Month pass ฿45, year pass ฿245 (list price ฿540).
 
 ## Certifications, awards and education
 
